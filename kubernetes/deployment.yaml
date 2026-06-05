@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voyage-analytics
+  labels:
+    app: voyage-analytics
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: voyage-analytics
+  template:
+    metadata:
+      labels:
+        app: voyage-analytics
+    spec:
+      containers:
+      - name: voyage-analytics
+        image: voyage-analytics:latest
+        ports:
+        - containerPort: 5001
+        env:
+        - name: FLASK_ENV
+          value: "production"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"

@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.git/
+mlruns/
+research/
+notebooks/
+*.ipynb
+mlflow.db

@@ -1,0 +1,41 @@
+stages:
+  data_preprocessing:
+    cmd: python scripts/preprocess.py
+    deps:
+      - scripts/preprocess.py
+      - flights.csv
+      - hotels.csv
+      - users.csv
+    outs:
+      - data/processed/flights_processed.csv
+      - data/processed/hotels_processed.csv
+
+  train_flight_model:
+    cmd: python scripts/train_flight.py
+    deps:
+      - scripts/train_flight.py
+      - data/processed/flights_processed.csv
+    outs:
+      - models/flight_price_model.pkl
+    metrics:
+      - metrics/flight_metrics.json
+
+  train_gender_model:
+    cmd: python scripts/train_gender.py
+    deps:
+      - scripts/train_gender.py
+      - data/processed/users_processed.csv
+    outs:
+      - models/gender_model.pkl
+    metrics:
+      - metrics/gender_metrics.json
+
+  train_hotel_model:
+    cmd: python scripts/train_hotel.py
+    deps:
+      - scripts/train_hotel.py
+      - data/processed/hotels_processed.csv
+    outs:
+      - models/hotel_model.pkl
+    metrics:
+      - metrics/hotel_metrics.json

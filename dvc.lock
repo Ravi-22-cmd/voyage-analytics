@@ -1,0 +1,90 @@
+schema: '2.0'
+stages:
+  data_preprocessing:
+    cmd: python scripts/preprocess.py
+    deps:
+    - path: flights.csv
+      hash: md5
+      md5: df18a038826769e5ce870aa7934facfc
+      size: 24570411
+    - path: hotels.csv
+      hash: md5
+      md5: 987e3bc7582279db62d730f8a0821ee9
+      size: 2505538
+    - path: scripts/preprocess.py
+      hash: md5
+      md5: c3ba845ef156a11c4c268a63ca879921
+      size: 951
+    - path: users.csv
+      hash: md5
+      md5: ca6004b80a4a18d98c4e32333ed03a0d
+      size: 51723
+    outs:
+    - path: data/processed/flights_processed.csv
+      hash: md5
+      md5: 0cf70c7f37245ab60f00883741b353e7
+      size: 22748296
+    - path: data/processed/hotels_processed.csv
+      hash: md5
+      md5: aa9349174fee33a1132a131ab3545211
+      size: 4028535
+  train_flight_model:
+    cmd: python scripts/train_flight.py
+    deps:
+    - path: data/processed/flights_processed.csv
+      hash: md5
+      md5: 0cf70c7f37245ab60f00883741b353e7
+      size: 22748296
+    - path: scripts/train_flight.py
+      hash: md5
+      md5: 7c48c55773e766fcd40e5247b88082f6
+      size: 1414
+    outs:
+    - path: metrics/flight_metrics.json
+      hash: md5
+      md5: b51b47cce49efa79c270f6f5920746b0
+      size: 26
+    - path: models/flight_price_model.pkl
+      hash: md5
+      md5: 07b1fca92f3089be62f11b3f2ff6b8c4
+      size: 16870881
+  train_gender_model:
+    cmd: python scripts/train_gender.py
+    deps:
+    - path: data/processed/users_processed.csv
+      hash: md5
+      md5: a56438df80df02b530ef9e50e006cfe3
+      size: 35191
+    - path: scripts/train_gender.py
+      hash: md5
+      md5: 713e62fb3fe46da1beb0eafad44a892b
+      size: 1576
+    outs:
+    - path: metrics/gender_metrics.json
+      hash: md5
+      md5: 9402065a23adef4a63fd4009a0772649
+      size: 20
+    - path: models/gender_model.pkl
+      hash: md5
+      md5: fb7ba571e825799281f53e5ee4b25c1e
+      size: 465352
+  train_hotel_model:
+    cmd: python scripts/train_hotel.py
+    deps:
+    - path: data/processed/hotels_processed.csv
+      hash: md5
+      md5: aa9349174fee33a1132a131ab3545211
+      size: 4028535
+    - path: scripts/train_hotel.py
+      hash: md5
+      md5: b30c2fa8aaeea43aa994b09665e98eac
+      size: 1301
+    outs:
+    - path: metrics/hotel_metrics.json
+      hash: md5
+      md5: 9a0379eaa11dd7b9e9995a62a5f21656
+      size: 17
+    - path: models/hotel_model.pkl
+      hash: md5
+      md5: 6d2e361e19aaaa0244e88f3daf72f346
+      size: 4295473
